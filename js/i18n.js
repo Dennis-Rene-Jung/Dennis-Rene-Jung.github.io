@@ -77,7 +77,7 @@ window.I18N = {
     "ct.name": "Name",
     "ct.email": "E-Mail",
     "ct.msg": "Nachricht",
-    "ct.consent": "Ich bin einverstanden, dass meine Angaben über den Formulardienst FormSubmit übermittelt werden, damit Dennis Jung auf meine Nachricht antworten kann. Mehr dazu in der <a href=\"privacy.html#contact-form\">Datenschutzerklärung</a>.",
+    "ct.consent": "Ich bin einverstanden, dass meine Angaben über den Formulardienst Web3Forms übermittelt werden, damit Dennis Jung auf meine Nachricht antworten kann. Mehr dazu in der <a href=\"privacy.html#contact-form\">Datenschutzerklärung</a>.",
     "ct.send": "Nachricht senden",
     "foot.legal": "Impressum",
     "foot.privacy": "Datenschutz"
@@ -160,7 +160,7 @@ window.I18N = {
     "ct.name": "Nom",
     "ct.email": "E-mail",
     "ct.msg": "Message",
-    "ct.consent": "J'accepte que mes données soient transmises via le service de formulaire FormSubmit afin que Dennis Jung puisse répondre à mon message. Plus d'informations dans la <a href=\"privacy.html#contact-form\">politique de confidentialité</a>.",
+    "ct.consent": "J'accepte que mes données soient transmises via le service de formulaire Web3Forms afin que Dennis Jung puisse répondre à mon message. Plus d'informations dans la <a href=\"privacy.html#contact-form\">politique de confidentialité</a>.",
     "ct.send": "Envoyer le message",
     "foot.legal": "Mentions légales",
     "foot.privacy": "Confidentialité"
