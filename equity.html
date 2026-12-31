@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Equity portfolio management – Dennis Jung</title>
-  <meta name="description" content="Dennis Jung's approach to systematic equity portfolio management: quant signals and specialists' views combined into one forecast, a portfolio built within a fixed rule book, and risk, performance and governance in view every day.">
+  <meta name="description" content="Dennis Jung's approach to systematic equity portfolio management: quant and fundamental views combined into one forecast, a portfolio built within a fixed rule book, and risk, performance and governance in view every day.">
   <meta name="author" content="Dennis Jung">
   <style>
     @font-face { font-family: "Inter"; font-style: normal; font-weight: 300 600; font-display: swap; src: url(fonts/inter.woff2) format("woff2"); }
@@ -130,7 +130,7 @@
 
     /* ---- colour system: one muted colour per theme, used as accents only ---- */
     .soft { background: color-mix(in srgb, var(--k) 7%, var(--bg)); }
-    #brief { --sc: var(--accent); } #documents { --sc: var(--c1); } #contents { --sc: var(--gold); }
+    #brief { --sc: var(--accent); } #system { --sc: var(--c2); } #documents { --sc: var(--c1); } #contents { --sc: var(--gold); }
     #forecast { --sc: var(--c1); } #example { --sc: var(--c2); } #portfolio { --sc: var(--c4); }
     #risk { --sc: var(--c6); } #governance { --sc: var(--c3); } #limits { --sc: var(--c5); } #sources { --sc: var(--muted); }
     .sec-head h2 { padding-left: 14px; border-left: 3px solid var(--sc, var(--accent)); line-height: 1.2; }
@@ -157,10 +157,10 @@
     .steps li::before { color: var(--k); font-weight: 500; }
 
     /* cornerstones */
-    #brief .cards .card { border-left: 3px solid var(--k); }
-    #brief .cards .card:nth-child(4n+1) { --k: var(--c1); } #brief .cards .card:nth-child(4n+2) { --k: var(--c3); }
-    #brief .cards .card:nth-child(4n+3) { --k: var(--c2); } #brief .cards .card:nth-child(4n+4) { --k: var(--c4); }
-    #brief .card .gain { color: var(--k); font-weight: 500; }
+    .cards.tinted .card { border-left: 3px solid var(--k); }
+    .cards.tinted .card:nth-child(4n+1) { --k: var(--c1); } .cards.tinted .card:nth-child(4n+2) { --k: var(--c3); }
+    .cards.tinted .card:nth-child(4n+3) { --k: var(--c2); } .cards.tinted .card:nth-child(4n+4) { --k: var(--c4); }
+    .cards.tinted .card .gain { color: var(--k); font-weight: 500; }
 
     /* documents */
     #documents .card { border-top: 3px solid var(--k); }
@@ -224,6 +224,7 @@
       <nav class="menu">
         <a class="home" href="index.html" data-i18n="eq.nav.home">Home</a>
         <a href="#brief" data-i18n="eq.nav.brief">In brief</a>
+        <a href="#system" data-i18n="eq.nav.sys">System</a>
         <a href="#documents" data-i18n="eq.nav.doc">Documents</a>
         <a href="#contents" data-i18n="eq.nav.toc">Contents</a>
         <div class="lang">
@@ -249,9 +250,9 @@
     <!-- ===== HEAD ===== -->
     <div class="head">
       <h1>Equity Portfolio Management</h1>
-      <p class="sub" data-i18n="eq.sub">How I manage an equity portfolio: models and specialists, one forecast, strict limits</p>
-      <p class="lead" data-i18n="eq.lead1">My approach is quantamental. Models score every stock in the index with the same yardstick, sector specialists add what no database holds, and both end up in one expected return per stock. The portfolio is then built for the best return per unit of risk, inside a fixed rule book in which the law comes first, then the limits, and only then the return.</p>
-      <p class="note" data-i18n="eq.note">I have built the whole process, all eight steps, as a working software prototype and tested it on simulated data. It makes no performance claim yet. All examples on this page are invented, and nothing here is investment advice. The full process, every measure and the factor catalogue are available as <a href="#documents">documents</a>.</p>
+      <p class="sub" data-i18n="eq.sub">How I manage an equity portfolio: quant and fundamental views, one forecast, strict limits</p>
+      <p class="lead" data-i18n="eq.lead1">My approach is quantamental. The quant view scores every stock in the index with the same yardstick; the fundamental view, from the portfolio manager's own analysis or from sector specialists, adds what no database holds. Both end up in one expected return per stock. The portfolio is then built for the best return per unit of risk, inside a fixed rule book in which the law comes first, then the limits, and only then the return.</p>
+      <p class="note" data-i18n="eq.note">I have built the whole process, all eight steps, as a coded system with its own market database: <a href="#system">what it contains</a>. The calculations still run on simulated data, so it makes no performance claim yet. All examples on this page are invented, and nothing here is investment advice. The full process, every measure and the factor catalogue are available as <a href="#documents">documents</a>.</p>
     </div>
 
     <!-- ===== IN BRIEF ===== -->
@@ -259,7 +260,7 @@
       <div class="sec-head"><h2 data-i18n="eq.brief.h">The approach in brief</h2></div>
       <div class="facts" data-i18n="eq.facts">
         <div class="fact"><b>8</b><span>steps from checked data to approved orders</span></div>
-        <div class="fact"><b>1</b><span>forecast per stock from models and specialists</span></div>
+        <div class="fact"><b>1</b><span>forecast per stock from quant and fundamental views</span></div>
         <div class="fact"><b>31</b><span>factors in use, out of 329 in the catalogue</span></div>
       </div>
       <p class="intro" data-i18n="eq.lead2">I start with limits and the causes of risk, not with the return forecast. Every signal has to earn its place in honest tests, every view needs a size, a confidence, an expiry date and a reason, and every result is traced back to its source, so that I know what to keep and what to change.</p>
@@ -268,9 +269,9 @@
       <p class="intro" data-i18n="eq.proc.intro">Views and data become one expected return per stock, then a portfolio within limits. Lessons flow back into data, signals and views.</p>
       <p class="phases" data-i18n="eq.phases"><span class="ph1">Research</span><span class="ph2">Forecast</span><span class="ph3">Portfolio</span><span class="ph4">Control</span></p>
       <ol class="steps" data-i18n="eq.proc.steps">
-        <li><b>Input</b><span>Checked data and the specialists' research</span></li>
+        <li><b>Input</b><span>Checked data and fundamental research</span></li>
         <li><b>Quant</b><span>Value, growth, momentum, quality and sentiment scores</span></li>
-        <li><b>Fundamental</b><span>Specialists' views, each with a confidence</span></li>
+        <li><b>Fundamental</b><span>Fundamental views, each with a confidence</span></li>
         <li><b>Combining views</b><span>Black-Litterman joins model and views</span></li>
         <li><b>Alpha engine</b><span>One comparable expected return per stock</span></li>
         <li><b>Optimisation</b><span>Best return for the risk, within limits</span></li>
@@ -280,8 +281,8 @@
       <p class="intro" data-i18n="eq.proc.gov">Themes and macro narratives can enter as an option. Governance covers every step: data checks, documented decisions and a register of limit breaches.</p>
 
       <h3 data-i18n="eq.cs.h">Eight cornerstones and what they bring</h3>
-      <div class="cards" data-i18n="eq.cs.list">
-        <div class="card"><h4>A flexible alpha engine</h4><p>Models, specialists and themes feed one forecast.</p><p class="gain">I can show which source earned what.</p></div>
+      <div class="cards tinted" data-i18n="eq.cs.list">
+        <div class="card"><h4>A flexible alpha engine</h4><p>Quant and fundamental views and themes feed one forecast.</p><p class="gain">I can show which source earned what.</p></div>
         <div class="card"><h4>One yardstick for skill</h4><p>The information coefficient scales every signal.</p><p class="gain">Too much confidence is cut back.</p></div>
         <div class="card"><h4>A complete set-up</h4><p>Mandate, research, risk, results and peers in one framework.</p><p class="gain">Every step has an owner.</p></div>
         <div class="card"><h4>An end-to-end engine</h4><p>From the data check to the tracked trade, built from modules that can be replaced.</p><p class="gain">Less manual work, faster change.</p></div>
@@ -290,6 +291,14 @@
         <div class="card"><h4>Risk in view</h4><p>Limits, causes of risk and stress tests on the real holdings, with alerts.</p><p class="gain">A breach is seen the same day.</p></div>
         <div class="card"><h4>Performance in view</h4><p>Every return is split into its sources, down to stock and day.</p><p class="gain">I know what to keep and what to change.</p></div>
       </div>
+    </section>
+
+    <!-- ===== SYSTEM ===== -->
+    <section id="system">
+      <div class="sec-head"><h2 data-i18n="eq.sys.h">The system behind it</h2></div>
+      <p class="intro" data-i18n="eq.sys.intro">The approach is not only a concept. Each step is coded as its own Python program, from loading the data to the order list, with no step by hand and no AI in the process. The system calculates, checks and keeps the record; the portfolio manager decides. An operating manual, a runbook and a data guide describe every step, so that a stand-in can run it too.</p>
+      <div class="cards tinted" data-i18n="eq.sys.list"><div class="card"><h4>Own market database</h4><p>Members and weights of the benchmark, 80% US and 20% European stocks, for every month end since 2003: about 2,900 stocks, including those that later left the index, with prices, returns, estimates, company reports and bid-ask spreads.</p><p class="gain">Bought and failed companies stay in, so the past does not look too good.</p></div><div class="card"><h4>Only what was known on the day</h4><p>Company figures as first reported, not as corrected later. Nothing is interpolated, a last known value counts only for a limited time, and every gap is on record.</p><p class="gain">A backtest cannot see the future.</p></div><div class="card"><h4>Can be built again</h4><p>Every data answer is stored as delivered. A program rebuilds the database from these answers alone and proves that the result is identical.</p><p class="gain">Every figure can be traced and repeated.</p></div><div class="card"><h4>Portfolio engine</h4><p>Scores of the five styles, alpha, Black-Litterman with the fundamental views, the optimiser with all limits, order list, approval and reconciliation with the custodian.</p><p class="gain">No order leaves without the portfolio manager's explicit approval.</p></div><div class="card"><h4>Daily control</h4><p>Shadow portfolio, limit checks, risk and performance reports, alarms and backups, with sealed registers of breaches, changes and decisions.</p><p class="gain">Problems show up the same day.</p></div><div class="card"><h4>Research tools</h4><p>Factor lab, coverage report, a backtest that counts every attempt, and a what-if analysis for single trades.</p><p class="gain">Ideas are tested before they enter the portfolio.</p></div></div>
+      <p class="note" data-i18n="eq.sys.status">State at the end of 2026: the market data since 2003 are loaded, checked and stored, and the database is being filled. Factor tests and backtests on real data are the next step; until then every result is simulated.</p>
     </section>
 
     <!-- ===== DOCUMENTS ===== -->
@@ -308,7 +317,7 @@
       <div class="sec-head"><h2 data-i18n="eq.toc.h">Contents</h2></div>
       <p class="intro" data-i18n="eq.toc.intro">The approach in detail, step by step.</p>
       <ol class="toc" data-i18n="eq.toc.list">
-        <li><a href="#forecast"><b>From research to one forecast</b><span>Quant styles, information coefficient, signal tests, specialists' views, Black-Litterman</span></a></li>
+        <li><a href="#forecast"><b>From research to one forecast</b><span>Quant styles, information coefficient, signal tests, fundamental views, Black-Litterman</span></a></li>
         <li><a href="#example"><b>One stock, end to end</b><span>An invented example, from score to review</span></a></li>
         <li><a href="#portfolio"><b>Portfolio construction</b><span>Optimiser, rule book, trading rules, realistic backtest</span></a></li>
         <li><a href="#risk"><b>Risk and performance</b><span>Measures, stress tests, limit breaches, attribution</span></a></li>
@@ -321,7 +330,7 @@
     <!-- ===== FORECAST ===== -->
     <section id="forecast">
       <div class="sec-head"><h2 data-i18n="eq.fc.h">From research to one forecast</h2> <a class="up" href="#contents" data-i18n="eq.up">↑ Contents</a></div>
-      <p class="intro" data-i18n="eq.fc.intro">Two kinds of knowledge look at a stock. Models measure: they cover the whole index every month, without mood or favourites. Specialists judge: they know a few companies in depth and see what is new or unique. The model proposes, the specialists add and challenge, and the portfolio manager decides and answers for risk and result.</p>
+      <p class="intro" data-i18n="eq.fc.intro">Two kinds of knowledge look at a stock. Models measure: they cover the whole index every month, without mood or favourites. Fundamental analysis judges: the portfolio manager or a sector specialist knows a few companies in depth and sees what is new or unique. The quant view proposes, the fundamental view adds and challenges, and the portfolio manager decides and answers for risk and result.</p>
 
       <h3 data-i18n="eq.q.h">The quant side: seven styles, five of them decide</h3>
       <p data-i18n="eq.q.p">Every stock is scored against its own sector, so that a bank is compared with banks and a utility with utilities. The styles follow published research; my own tests decide what stays. Sector, beta and size are taken out of the score, so that it measures the company and not a bet on small or risky stocks.</p>
@@ -347,9 +356,9 @@
       </ol>
 
       <h3 data-i18n="eq.v.h">The fundamental side: no reason, no view</h3>
-      <p data-i18n="eq.v.p">Specialists' research becomes usable input through one fixed form: size, confidence, expiry date and reason. The specialist chooses the form of the opinion, and the engine reads them all.</p>
+      <p data-i18n="eq.v.p">Fundamental research, the portfolio manager's own or a specialist's, becomes usable input through one fixed form: size, confidence, expiry date and reason. The analyst chooses the form of the view, and the engine reads them all.</p>
       <div class="tbl" data-i18n="eq.v.tbl"><table>
-        <tr><th>Form</th><th>What the specialist says</th><th>What it does</th></tr>
+        <tr><th>Form</th><th>What the analyst says</th><th>What it does</th></tr>
         <tr><td>Number</td><td>“A will beat its sector by 3% a year”</td><td>Moves the forecast towards 3%, as far as the confidence allows</td></tr>
         <tr><td>Limit</td><td>“At least 2%, perhaps more”</td><td>Acts only if the model expects less</td></tr>
         <tr><td>Comparison, ranking</td><td>“A is better than B”, “A before B before C”</td><td>Shifts the stocks against each other, not the market</td></tr>
@@ -361,11 +370,11 @@
 
       <h3 data-i18n="eq.bl.h">Combining both: Black-Litterman</h3>
       <p data-i18n="eq.bl.p">The model's forecast moves towards the view as far as the view is trusted. Without a view nothing changes, and related stocks move along through the risk model. Models and people share one forecast, without an ad hoc override.</p>
-      <div class="formula" data-i18n="eq.bl.f">α<sub>new</sub> = (1 − c) · π + c · q<small>π: the model's alpha, q: the specialist's view, c: the stated confidence. Model 1.1%, view 3.0%, confidence 50%: the new forecast is 2.1%.</small></div>
-      <p data-i18n="eq.bl.why">Quant makes many small bets, specialists make few larger ones, and they are right for different reasons. The gain is highest when they are wrong at different times: result per unit of risk ≈ skill × the square root of the number of independent decisions (IR ≈ IC × √N).</p>
+      <div class="formula" data-i18n="eq.bl.f">α<sub>new</sub> = (1 − c) · π + c · q<small>π: the model's alpha, q: the fundamental view, c: the stated confidence. Model 1.1%, view 3.0%, confidence 50%: the new forecast is 2.1%.</small></div>
+      <p data-i18n="eq.bl.why">The quant view makes many small bets, the fundamental view few larger ones, and they are right for different reasons. The gain is highest when they are wrong at different times: result per unit of risk ≈ skill × the square root of the number of independent decisions (IR ≈ IC × √N).</p>
 
       <h3 data-i18n="eq.tr.h">Tracing the return back</h3>
-      <p data-i18n="eq.tr.p">Four portfolios run side by side: without any opinion, with signals only, with views only and with both, the real fund. Their differences show exactly what the quant signals, the specialists' views and the limits each added, and the parts add up to the active return.</p>
+      <p data-i18n="eq.tr.p">Four portfolios run side by side: without any opinion, with signals only, with views only and with both, the real fund. Their differences show exactly what the quant signals, the fundamental views and the limits each added, and the parts add up to the active return.</p>
     </section>
 
     <!-- ===== EXAMPLE ===== -->
@@ -376,7 +385,7 @@
         <tr><th>Step</th><th>Calculation</th><th>In plain words</th></tr>
         <tr><td>1 Quant score</td><td class="m">z = 1.5</td><td>Ahead of its sector peers over the five styles</td></tr>
         <tr><td>2 Quant alpha</td><td class="m">0.03 × 25% × 1.5 = 1.1%</td><td>Skill × room to move × score</td></tr>
-        <tr><td>3 Specialist</td><td class="m">q = 3.0%, c = 50%</td><td>“The new product is underestimated by the market”, valid for six months</td></tr>
+        <tr><td>3 Fundamental view</td><td class="m">q = 3.0%, c = 50%</td><td>“The new product is underestimated by the market”, valid for six months</td></tr>
         <tr><td>4 Combined</td><td class="m">(1.1% + 3.0%) / 2 = 2.1%</td><td>Black-Litterman with one view</td></tr>
         <tr><td>5 Position</td><td class="m">2.0% − 1.0% = +1.0 pt</td><td>Overweight against the index, within the limit of 2 points</td></tr>
         <tr><td>6 Contribution</td><td class="m">1.0% × 2.1% ≈ 0.02%</td><td>Small on purpose: many positions add up</td></tr>
@@ -457,7 +466,7 @@
       <div class="tbl" data-i18n="eq.gv.tbl"><table>
         <tr><th></th><th>Decide and trade</th><th>Watch the risk</th><th>Explain the result</th></tr>
         <tr><td>Daily</td><td>Test an idea before trading, approve open orders</td><td>Check limits on the real holdings, send alerts</td><td>Snapshot of return and exposures</td></tr>
-        <tr><td>Weekly</td><td>Talk to the specialists, collect new views</td><td>Review exposures and the largest risks</td><td>Letter with result, positions and changes</td></tr>
+        <tr><td>Weekly</td><td>Update fundamental views, own and from specialists</td><td>Review exposures and the largest risks</td><td>Letter with result, positions and changes</td></tr>
         <tr><td>Monthly</td><td>Read the factor monitor; trade only if a limit is broken</td><td>Run stress tests, compare forecast and actual risk</td><td>Attribution by sector, stock, style and cost</td></tr>
         <tr><td>Quarterly</td><td>Rebalance with fresh signals and views</td><td>Review the risk budget</td><td>Report to the investment committee</td></tr>
       </table></div>
@@ -473,7 +482,7 @@
     <!-- ===== STRENGTHS AND LIMITS ===== -->
     <section id="limits">
       <div class="sec-head"><h2 data-i18n="eq.lim.h">Strengths and limits</h2> <a class="up" href="#contents" data-i18n="eq.up">↑ Contents</a></div>
-      <p class="intro" data-i18n="eq.lim.intro">The process brings discipline: the same rules for every stock and date, models across the whole index with specialists' depth on single companies, every order explainable afterwards. But it needs good data and human judgement.</p>
+      <p class="intro" data-i18n="eq.lim.intro">The process brings discipline: the same rules for every stock and date, models across the whole index with fundamental depth on single companies, every order explainable afterwards. But it needs good data and human judgement.</p>
       <div class="tbl vs" data-i18n="eq.lim.tbl"><table>
         <tr><th>Limit</th><th>My answer</th></tr>
         <tr><td>Models learn from the past</td><td>Each signal needs an economic reason and a test on months that were kept aside</td></tr>
@@ -489,7 +498,7 @@
       <h3 data-i18n="eq.pi.h">From prototype to live</h3>
       <p data-i18n="eq.pi.p">Before any money moves, I would run a pilot on real data, with a check before each next step:</p>
       <ol class="flow" data-i18n="eq.pi.flow">
-        <li><b>1 Agree</b> benchmark, guidelines, risk budget</li><li><b>2 Connect</b> real data and specialists' views</li><li><b>3 Test</b> signals and views after costs</li><li><b>4 Run in parallel</b> as a shadow portfolio</li>
+        <li><b>1 Agree</b> benchmark, guidelines, risk budget</li><li><b>2 Connect</b> real data and fundamental views</li><li><b>3 Test</b> signals and views after costs</li><li><b>4 Run in parallel</b> as a shadow portfolio</li>
       </ol>
     </section>
 
@@ -516,8 +525,8 @@
     </footer>
   </main>
 
-  <script src="js/i18n.js?v=20261231g"></script>
-  <script src="js/i18n-equity.js?v=20261231e"></script>
+  <script src="js/i18n.js?v=20261231h"></script>
+  <script src="js/i18n-equity.js?v=20261231g"></script>
   <script>
     document.getElementById("y").textContent = new Date().getFullYear();
 
