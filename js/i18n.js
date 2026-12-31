@@ -4,6 +4,7 @@ window.I18N = {
   de: {
     "nav.exp": "Erfahrung",
     "nav.res": "Forschung",
+    "nav.eq": "Aktienansatz",
     "nav.skills": "Kompetenzen",
     "org": "Executive Director, Quintet Private Bank, Luxemburg<br>Doktorand, TU Darmstadt",
     "tagline": "Ich helfe Private-Banking-Kunden, mit Klarheit und Überzeugung zu investieren.",
@@ -87,6 +88,7 @@ window.I18N = {
   fr: {
     "nav.exp": "Expérience",
     "nav.res": "Recherche",
+    "nav.eq": "Approche actions",
     "nav.skills": "Compétences",
     "org": "Executive Director, Quintet Private Bank, Luxembourg<br>Doctorant, TU Darmstadt",
     "tagline": "J'aide les clients de la banque privée à investir avec clarté et conviction.",
