@@ -5,12 +5,17 @@
   function add(lang, d) { I[lang] = I[lang] || {}; for (var k in d) I[lang][k] = d[k]; }
 
   add("de", {
+    "eq.nav.brief": "Kurzüberblick",
+    "eq.nav.doc": "Dokumente",
+    "eq.nav.toc": "Inhalt",
+    "eq.brief.h": "Der Ansatz in Kürze",
+    "eq.facts": "<div class=\"fact\"><b>8</b><span>Schritte von geprüften Daten bis zur freigegebenen Order</span></div><div class=\"fact\"><b>1</b><span>Prognose je Aktie aus Modellen und Spezialisten</span></div><div class=\"fact\"><b>31</b><span>Faktoren im Einsatz, von 329 im Katalog</span></div><div class=\"fact\"><b>40–60</b><span>Aktien, innerhalb eines festen Regelwerks</span></div>",
+    "eq.cs.h": "Acht Eckpfeiler und ihr Nutzen",
+    "eq.toc.h": "Inhalt",
+    "eq.toc.intro": "Der Ansatz im Detail, Schritt für Schritt.",
+    "eq.toc.list": "<li><a href=\"#forecast\"><b>Vom Research zu einer Prognose</b><span>Quant-Stile, Informationskoeffizient, Signaltests, Meinungen der Spezialisten, Black-Litterman</span></a></li><li><a href=\"#example\"><b>Eine Aktie, von Anfang bis Ende</b><span>Ein erfundenes Beispiel, vom Score bis zur Überprüfung</span></a></li><li><a href=\"#portfolio\"><b>Portfoliokonstruktion</b><span>Optimierer, Regelwerk, Handelsregeln, realistischer Backtest</span></a></li><li><a href=\"#risk\"><b>Risiko und Performance</b><span>Kennzahlen, Stresstests, Limitverletzungen, Attribution</span></a></li><li><a href=\"#governance\"><b>Governance und Rhythmus</b><span>Aufgaben von täglich bis quartalsweise, Dokumentation</span></a></li><li><a href=\"#limits\"><b>Stärken und Grenzen</b><span>Grenzen und meine Antworten, Mandate, vom Prototyp in die Praxis</span></a></li><li><a href=\"#sources\"><b>Methoden und Quellen</b><span>Die veröffentlichte Quelle hinter jeder Methode</span></a></li>",
+    "eq.up": "↑ Inhalt",
     "eq.nav.home": "Startseite",
-    "eq.nav.proc": "Prozess",
-    "eq.nav.fc": "Prognose",
-    "eq.nav.pf": "Portfolio",
-    "eq.nav.risk": "Risiko",
-    "eq.nav.gov": "Governance",
     "eq.back": "← Zurück zur Startseite",
     "eq.kicker": "Aktien-Portfoliomanagement",
     "eq.h1": "Wie ich ein Aktienportfolio manage: Modelle und Spezialisten, eine Prognose, klare Grenzen",
@@ -22,7 +27,6 @@
     "eq.proc.intro": "Meinungen und Daten werden zu einer erwarteten Rendite je Aktie, daraus entsteht ein Portfolio innerhalb klarer Limits. Erkenntnisse fließen zurück in Daten, Signale und Meinungen.",
     "eq.proc.steps": "<li><b>Input</b><span>Geprüfte Daten und das Research der Spezialisten</span></li><li><b>Quant</b><span>Scores für Value, Growth, Momentum, Quality und Sentiment</span></li><li><b>Fundamental</b><span>Meinungen der Spezialisten, jeweils mit Zuversicht</span></li><li><b>Meinungen verbinden</b><span>Black-Litterman führt Modell und Meinungen zusammen</span></li><li><b>Alpha-Engine</b><span>Eine vergleichbare erwartete Rendite je Aktie</span></li><li><b>Optimierung</b><span>Beste Rendite für das Risiko, innerhalb der Limits</span></li><li><b>Konstruktion</b><span>40 bis 60 Aktien, Orders zur Freigabe</span></li><li><b>Überwachung</b><span>Risiko und Performance, jeden Tag</span></li>",
     "eq.proc.gov": "Themen und Makro-Narrative können optional einfließen. Governance begleitet jeden Schritt: Datenprüfungen, dokumentierte Entscheidungen und ein Register für Limitverletzungen.",
-    "eq.cs.h": "Acht Eckpfeiler",
     "eq.cs.list": "<div class=\"card\"><h4>Eine flexible Alpha-Engine</h4><p>Modelle, Spezialisten und Themen speisen eine Prognose.</p><p class=\"gain\">Ich kann zeigen, welche Quelle was verdient hat.</p></div><div class=\"card\"><h4>Ein Maßstab für Können</h4><p>Der Informationskoeffizient skaliert jedes Signal.</p><p class=\"gain\">Zu viel Zuversicht wird zurückgenommen.</p></div><div class=\"card\"><h4>Ein vollständiger Rahmen</h4><p>Mandat, Research, Risiko, Ergebnisse und Wettbewerber in einem Rahmen.</p><p class=\"gain\">Jeder Schritt hat einen Verantwortlichen.</p></div><div class=\"card\"><h4>Eine durchgängige Engine</h4><p>Von der Datenprüfung bis zum nachverfolgten Trade, aus austauschbaren Modulen.</p><p class=\"gain\">Weniger Handarbeit, schnellere Änderungen.</p></div><div class=\"card\"><h4>Bewährte, geprüfte Modelle</h4><p>Bekannte Methoden, jede getestet und einem Stresstest unterzogen.</p><p class=\"gain\">Schwache Ideen scheitern, bevor sie Geld kosten.</p></div><div class=\"card\"><h4>Ein realistischer Backtest</h4><p>Gesetz, Limits und Kosten gelten schon im Test.</p><p class=\"gain\">Ergebnisse, denen man trauen kann.</p></div><div class=\"card\"><h4>Risiko im Blick</h4><p>Limits, Risikoursachen und Stresstests auf den echten Beständen, mit Alarmen.</p><p class=\"gain\">Eine Verletzung wird noch am selben Tag erkannt.</p></div><div class=\"card\"><h4>Performance im Blick</h4><p>Jede Rendite wird in ihre Quellen zerlegt, bis auf Aktie und Tag.</p><p class=\"gain\">Ich weiß, was ich behalte und was ich ändere.</p></div>",
 
     "eq.fc.h": "Vom Research zu einer Prognose",
@@ -98,12 +102,17 @@
   });
 
   add("fr", {
+    "eq.nav.brief": "En bref",
+    "eq.nav.doc": "Documents",
+    "eq.nav.toc": "Sommaire",
+    "eq.brief.h": "L'approche en bref",
+    "eq.facts": "<div class=\"fact\"><b>8</b><span>étapes, des données vérifiées aux ordres approuvés</span></div><div class=\"fact\"><b>1</b><span>prévision par action, issue des modèles et des spécialistes</span></div><div class=\"fact\"><b>31</b><span>facteurs utilisés, sur 329 au catalogue</span></div><div class=\"fact\"><b>40–60</b><span>actions, dans un cadre de règles fixe</span></div>",
+    "eq.cs.h": "Huit piliers et ce qu'ils apportent",
+    "eq.toc.h": "Sommaire",
+    "eq.toc.intro": "L'approche en détail, étape par étape.",
+    "eq.toc.list": "<li><a href=\"#forecast\"><b>De la recherche à une seule prévision</b><span>Styles quantitatifs, coefficient d'information, tests des signaux, opinions des spécialistes, Black-Litterman</span></a></li><li><a href=\"#example\"><b>Une action, du début à la fin</b><span>Un exemple fictif, du score à la revue</span></a></li><li><a href=\"#portfolio\"><b>Construction du portefeuille</b><span>Optimiseur, cadre de règles, règles de négociation, backtest réaliste</span></a></li><li><a href=\"#risk\"><b>Risque et performance</b><span>Mesures, stress tests, dépassements de limites, attribution</span></a></li><li><a href=\"#governance\"><b>Gouvernance et rythme</b><span>Tâches quotidiennes à trimestrielles, traçabilité</span></a></li><li><a href=\"#limits\"><b>Forces et limites</b><span>Limites et mes réponses, mandats, du prototype à la production</span></a></li><li><a href=\"#sources\"><b>Méthodes et sources</b><span>La source publiée derrière chaque méthode</span></a></li>",
+    "eq.up": "↑ Sommaire",
     "eq.nav.home": "Accueil",
-    "eq.nav.proc": "Processus",
-    "eq.nav.fc": "Prévision",
-    "eq.nav.pf": "Portefeuille",
-    "eq.nav.risk": "Risque",
-    "eq.nav.gov": "Gouvernance",
     "eq.back": "← Retour à la page d'accueil",
     "eq.kicker": "Gestion de portefeuille actions",
     "eq.h1": "Comment je gère un portefeuille actions : modèles et spécialistes, une prévision, des limites strictes",
@@ -115,7 +124,6 @@
     "eq.proc.intro": "Opinions et données deviennent un rendement attendu par action, puis un portefeuille dans le respect des limites. Les enseignements alimentent en retour les données, les signaux et les opinions.",
     "eq.proc.steps": "<li><b>Données</b><span>Données vérifiées et recherche des spécialistes</span></li><li><b>Quant</b><span>Scores value, croissance, momentum, qualité et sentiment</span></li><li><b>Fondamental</b><span>Opinions des spécialistes, chacune avec un degré de confiance</span></li><li><b>Combinaison</b><span>Black-Litterman réunit modèle et opinions</span></li><li><b>Moteur d'alpha</b><span>Un rendement attendu comparable par action</span></li><li><b>Optimisation</b><span>Le meilleur rendement pour le risque, dans les limites</span></li><li><b>Construction</b><span>40 à 60 actions, ordres à approuver</span></li><li><b>Suivi</b><span>Risque et performance, chaque jour</span></li>",
     "eq.proc.gov": "Thèmes et récits macroéconomiques peuvent s'y ajouter en option. La gouvernance couvre chaque étape : contrôles des données, décisions documentées et registre des dépassements de limites.",
-    "eq.cs.h": "Huit piliers",
     "eq.cs.list": "<div class=\"card\"><h4>Un moteur d'alpha flexible</h4><p>Modèles, spécialistes et thèmes alimentent une seule prévision.</p><p class=\"gain\">Je peux montrer ce que chaque source a rapporté.</p></div><div class=\"card\"><h4>Un seul étalon de compétence</h4><p>Le coefficient d'information calibre chaque signal.</p><p class=\"gain\">L'excès de confiance est corrigé.</p></div><div class=\"card\"><h4>Un cadre complet</h4><p>Mandat, recherche, risque, résultats et concurrents dans un seul cadre.</p><p class=\"gain\">Chaque étape a un responsable.</p></div><div class=\"card\"><h4>Un moteur de bout en bout</h4><p>Du contrôle des données à l'ordre suivi, fait de modules remplaçables.</p><p class=\"gain\">Moins de travail manuel, des changements plus rapides.</p></div><div class=\"card\"><h4>Des modèles éprouvés et testés</h4><p>Des méthodes connues, chacune testée et soumise à des stress tests.</p><p class=\"gain\">Les idées faibles échouent avant de coûter de l'argent.</p></div><div class=\"card\"><h4>Un backtest réaliste</h4><p>La loi, les limites et les coûts s'appliquent dans le test.</p><p class=\"gain\">Des résultats crédibles.</p></div><div class=\"card\"><h4>Le risque sous contrôle</h4><p>Limites, sources de risque et stress tests sur les positions réelles, avec alertes.</p><p class=\"gain\">Un dépassement est repéré le jour même.</p></div><div class=\"card\"><h4>La performance sous contrôle</h4><p>Chaque rendement est décomposé selon ses sources, jusqu'à l'action et au jour.</p><p class=\"gain\">Je sais ce qu'il faut garder et ce qu'il faut changer.</p></div>",
 
     "eq.fc.h": "De la recherche à une seule prévision",
